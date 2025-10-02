@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Financial Literacy App — Dashboard</title>
+
+  <!-- Tailwind CDN (for quick prototyping) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Chart.js (used on budget page) -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <meta name="color-scheme" content="light dark">
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-100 min-h-screen flex flex-col"
+      data-theme="light">
+  <!-- Header / Nav -->
+  <header class="bg-white dark:bg-gray-800 shadow-sm w-full">
+    <div class="max-w-full xl:max-w-screen-2xl mx-auto px-4 py-4 flex items-center justify-between">
+      <a href="index.html" class="text-2xl font-semibold text-blue-800 dark:text-blue-300 focus:outline-none focus:ring-2 focus:ring-offset-2 rounded">
+        Financial Literacy
+      </a>
+
+      <nav aria-label="Primary" class="flex items-center space-x-4">
+        <a href="index.html" class="text-gray-600 dark:text-gray-200 hover:text-blue-800 dark:hover:text-blue-300 focus:outline-none focus:ring-2 rounded px-2">Dashboard</a>
+        <a href="lessons.html" class="text-gray-600 dark:text-gray-200 hover:text-blue-800 dark:hover:text-blue-300 focus:outline-none focus:ring-2 rounded px-2">Lessons</a>
+        <a href="quiz.html" class="text-gray-600 dark:text-gray-200 hover:text-blue-800 dark:hover:text-blue-300 focus:outline-none focus:ring-2 rounded px-2">Quiz</a>
+        <a href="budget.html" class="text-gray-600 dark:text-gray-200 hover:text-blue-800 dark:hover:text-blue-300 focus:outline-none focus:ring-2 rounded px-2">Budget Tool</a>
+        <a href="about.html" class="text-gray-600 dark:text-gray-200 hover:text-blue-800 dark:hover:text-blue-300 focus:outline-none focus:ring-2 rounded px-2">About</a>
+
+        <!-- Dark mode toggle -->
+        <button id="themeToggle" aria-pressed="false" aria-label="Toggle dark mode" class="ml-3 inline-flex items-center px-3 py-1.5 border rounded text-sm bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 focus:outline-none focus:ring-2">
+          <span id="themeIcon" class="mr-2">🌙</span> <span id="themeLabel">Dark</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main -->
+  <main class="flex-1 w-full xl:max-w-screen-2xl mx-auto p-6" id="mainContent">
+    <section class="mb-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="col-span-2 bg-white dark:bg-gray-800 rounded-2xl shadow p-6 transform transition-all duration-300 will-change-transform motion-safe:motion-reduce:transform-none"
+             role="region" aria-labelledby="welcomeHeading">
+          <h1 id="welcomeHeading" class="text-2xl font-bold text-gray-800 dark:text-gray-100">Welcome back, Julie 👋</h1>
+          <p class="mt-2 text-gray-600 dark:text-gray-300">This is your Financial Literacy dashboard. Focus: SDG 1 — No Poverty. Track progress, learn, and build healthy money habits.</p>
+
+          <div class="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-4" role="list" aria-label="Quick statistics">
+            <div class="p-4 bg-gray-50 dark:bg-gray-700 rounded-lg border" role="listitem">
+              <p class="text-sm text-gray-500 dark:text-gray-300">Lessons Completed</p>
+              <p id="lessonsCompleted" class="text-xl font-semibold text-blue-800 dark:text-blue-300">0</p>
+            </div>
+            <div class="p-4 bg-gray-50 dark:bg-gray-700 rounded-lg border" role="listitem">
+              <p class="text-sm text-gray-500 dark:text-gray-300">Latest Quiz Score</p>
+              <p id="quizScore" class="text-xl font-semibold text-blue-800 dark:text-blue-300">—</p>
+            </div>
+            <div class="p-4 bg-gray-50 dark:bg-gray-700 rounded-lg border" role="listitem">
+              <p class="text-sm text-gray-500 dark:text-gray-300">Last Saved Amount</p>
+              <p id="lastSavings" class="text-xl font-semibold text-blue-800 dark:text-blue-300">—</p>
+            </div>
+          </div>
+
+        </div>
+
+        <aside class="bg-white dark:bg-gray-800 rounded-2xl shadow p-6 flex flex-col"
+               aria-labelledby="tipHeading" role="complementary">
+          <h2 id="tipHeading" class="text-lg font-semibold text-gray-800 dark:text-gray-100">Random Financial Tip</h2>
+          <p id="tipText" class="mt-4 text-gray-600 dark:text-gray-300 flex-1">Click the button to generate a tip.</p>
+          <button id="tipBtn" class="mt-4 px-4 py-2 bg-blue-700 text-white rounded-lg hover:bg-blue-800 focus:outline-none focus:ring-2 focus:ring-blue-300 transition transform motion-safe:active:scale-95" aria-label="Generate a tip">Generate Tip</button>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Quick links cards -->
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-6 w-full">
+      <a href="lessons.html" class="block bg-white dark:bg-gray-800 rounded-2xl p-6 shadow hover:shadow-lg focus:outline-none focus:ring-2 transform transition motion-safe:hover:scale-105" role="link">
+        <h3 class="text-lg font-semibold">Learn</h3>
+        <p class="text-gray-600 dark:text-gray-300 mt-2">Browse simple lessons on saving, budgeting, and avoiding debt.</p>
+      </a>
+      <a href="quiz.html" class="block bg-white dark:bg-gray-800 rounded-2xl p-6 shadow hover:shadow-lg focus:outline-none focus:ring-2 transform transition motion-safe:hover:scale-105" role="link">
+        <h3 class="text-lg font-semibold">Test Yourself</h3>
+        <p class="text-gray-600 dark:text-gray-300 mt-2">Take quizzes to track knowledge and earn progress.</p>
+      </a>
+      <a href="budget.html" class="block bg-white dark:bg-gray-800 rounded-2xl p-6 shadow hover:shadow-lg focus:outline-none focus:ring-2 transform transition motion-safe:hover:scale-105" role="link">
+        <h3 class="text-lg font-semibold">Budget Tool</h3>
+        <p class="text-gray-600 dark:text-gray-300 mt-2">Quickly calculate savings and visualize your money flow.</p>
+      </a>
+    </section>
+
+    <!-- Tips Section -->
+    <section id="tips-section" class="my-8 w-full max-w-3xl mx-auto bg-white dark:bg-gray-800 rounded-xl shadow p-8">
+      <div class="flex items-center mb-4">
+        <!-- Tip Icon (Lightbulb SVG) -->
+        <svg class="w-7 h-7 text-yellow-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+            d="M12 2a7 7 0 00-7 7c0 2.386 1.28 4.478 3.2 5.657A3.001 3.001 0 0012 21a3.001 3.001 0 003.8-6.343C17.72 13.478 19 11.386 19 9a7 7 0 00-7-7z" />
+        </svg>
+        <h2 class="text-xl font-bold text-yellow-700 dark:text-yellow-300">Financial Tip</h2>
+      </div>
+      <p id="tip-text" class="text-gray-700 dark:text-gray-200 text-lg"></p>
+      <button onclick="showRandomTip()" class="mt-4 px-4 py-2 bg-yellow-400 hover:bg-yellow-500 text-gray-900 font-semibold rounded-full transition">Show Another Tip</button>
+    </section>
+
+    <!-- SDG Info Section -->
+    <section id="sdg-info" class="my-8 w-full max-w-4xl mx-auto bg-blue-50 dark:bg-blue-900 rounded-xl shadow p-8">
+      <h2 class="text-2xl font-bold text-blue-800 dark:text-blue-200 mb-3">No Poverty (SDG 1): Understanding Your Role in Global Progress</h2>
+      <p class="text-gray-700 dark:text-gray-100 mb-3">
+        <strong>SDG 1</strong> is the United Nations' ambitious call to end poverty in all its forms, everywhere, by 2030. Beyond just income, poverty is about deprivation in basic needs like food, clean water, and sanitation, as well as a lack of dignity, rights, and access to essential services. While there has been significant progress globally, the pace has slowed, and millions remain in extreme poverty, living on less than $2.15 per day. Your personal financial journey is more connected to this global goal than you might think.
+      </p>
+      <h3 class="font-semibold text-blue-700 dark:text-blue-300 mt-4 mb-2">International Efforts to End Poverty</h3>
+      <ul class="list-disc list-inside text-gray-700 dark:text-gray-100 mb-3 ml-4">
+        <li>
+          <strong>
+            <a href="https://www.undp.org/sustainable-development-goals/poverty" target="_blank" class="underline text-blue-700 dark:text-blue-300">United Nations Development Programme (UNDP)</a>:
+          </strong>
+          The UNDP helps countries develop the policies, leadership skills, and partnerships needed to eradicate poverty and reduce inequalities.
+        </li>
+        <li>
+          <strong>
+            <a href="https://www.worldbank.org/en/topic/poverty" target="_blank" class="underline text-blue-700 dark:text-blue-300">The World Bank</a>:
+          </strong>
+          The World Bank Group's primary goals are to end extreme poverty and boost shared prosperity by 2030. It provides funding and analytical support for policy decisions.
+        </li>
+        <li>
+          <strong>
+            <a href="https://www.imf.org/en/Topics/Poverty" target="_blank" class="underline text-blue-700 dark:text-blue-300">International Monetary Fund (IMF)</a>:
+          </strong>
+          The IMF works to ensure the stability of the global economic system, which is crucial for sustainable growth and poverty reduction. It provides financial assistance and policy advice to stabilize economies and mitigate shocks that can push vulnerable populations into poverty.
+        </li>
+      </ul>
+      <h3 class="font-semibold text-blue-700 dark:text-blue-300 mt-4 mb-2">How Your Financial Habits Make a Difference</h3>
+      <ul class="list-disc list-inside text-gray-700 dark:text-gray-100 mb-3 ml-4">
+        <li>
+          <strong>Financial Inclusion:</strong> Gaining access to financial services like savings, credit, and insurance is a key tool for poverty reduction. In the same way that access to microfinance helps individuals in developing countries start businesses, managing your own finances responsibly gives you the power to grow wealth and invest in your future.
+        </li>
+        <li>
+          <strong>Invest with Purpose:</strong> Your investments can have a positive social and environmental impact. You can use your money to support sustainable finance by investing in companies and funds that align with SDG goals. For example, investing in green technology supports clean energy (SDG 7), and choosing companies with ethical labor practices supports decent work (SDG 8).
+        </li>
+        <li>
+          <strong>Build Resilience:</strong> Creating an emergency fund and managing debt build personal financial resilience, protecting you from unexpected financial shocks. On a global scale, international efforts focus on building resilience for vulnerable populations affected by natural disasters and economic downturns.
+        </li>
+        <li>
+          <strong>The Power of Giving:</strong> Consider donating to charities focused on poverty alleviation or supporting businesses with strong social responsibility. By making informed choices, you can contribute to a more equitable and stable economy that benefits everyone.
+        </li>
+      </ul>
+      <p class="text-gray-700 dark:text-gray-100">
+        By strengthening your financial literacy, you are not only securing your own future but also joining a global effort to build a more prosperous and equitable world for all.
+      </p>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-blue-800 text-white text-center py-4 w-full" role="contentinfo">
+    © 2025 Financial Literacy App | Built by Julie | SDG 1: No Poverty
+  </footer>
+
+  <!-- Scripts -->
+  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/quiz.js" defer></script>
+  <script src="assets/js/budget.js" defer></script>
+  <script>
+    const tips = [
+      "Pay yourself first—save before you spend.",
+      "Track every expense for a month to spot patterns.",
+      "Set clear, realistic financial goals.",
+      "Build an emergency fund covering 3–6 months of expenses.",
+      "Review your budget regularly and adjust as needed.",
+      "Avoid impulse purchases—wait 24 hours before buying.",
+      "Use cash or debit for daily spending to avoid debt.",
+      "Invest early, even small amounts, to benefit from compounding.",
+      "Check your credit report annually for errors.",
+      "Automate your savings and bill payments.",
+      "Shop with a list to avoid unnecessary spending.",
+      "Negotiate bills and look for better deals on services.",
+      "Limit eating out—cook more meals at home.",
+      "Understand the difference between needs and wants.",
+      "Plan for retirement as early as possible."
+    ];
+
+    function showRandomTip() {
+      const tip = tips[Math.floor(Math.random() * tips.length)];
+      document.getElementById('tip-text').textContent = tip;
+    }
+
+    document.addEventListener('DOMContentLoaded', showRandomTip);
+  </script>
+</body>
+</html>

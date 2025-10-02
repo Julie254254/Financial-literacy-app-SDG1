@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Quiz — Financial Literacy</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-100 min-h-screen flex flex-col">
+
+  <header class="bg-white dark:bg-gray-800 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between">
+      <a href="index.html" class="text-2xl font-semibold text-blue-800 dark:text-blue-300">Financial Literacy</a>
+      <nav aria-label="Primary" class="flex items-center space-x-4">
+        <a href="index.html" class="text-gray-600 dark:text-gray-200 hover:text-blue-800 dark:hover:text-blue-300 px-2">Dashboard</a>
+        <a href="lessons.html" class="text-gray-600 dark:text-gray-200 hover:text-blue-800 dark:hover:text-blue-300 px-2">Lessons</a>
+        <a href="quiz.html" class="text-gray-600 dark:text-gray-200 hover:text-blue-800 dark:hover:text-blue-300 px-2">Quiz</a>
+        <a href="budget.html" class="text-gray-600 dark:text-gray-200 hover:text-blue-800 dark:hover:text-blue-300 px-2">Budget Tool</a>
+        <a href="about.html" class="text-gray-600 dark:text-gray-200 hover:text-blue-800 dark:hover:text-blue-300 px-2">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-4xl mx-auto p-6">
+    <h1 class="text-2xl font-bold text-gray-800 dark:text-gray-100 mb-4">Financial Literacy Quiz</h1>
+
+    <form id="quizForm" class="space-y-6 bg-white dark:bg-gray-800 p-6 rounded-2xl shadow" aria-labelledby="quizHeading">
+      <h2 id="quizHeading" class="sr-only">Quiz Questions</h2>
+
+      <fieldset class="space-y-2" aria-labelledby="q1-label">
+        <legend id="q1-label" class="font-semibold">1. What is an emergency fund?</legend>
+        <div class="space-y-1">
+          <label class="block"><input type="radio" name="q1" value="a"> A short-term loan</label>
+          <label class="block"><input type="radio" name="q1" value="b"> Money set aside for unexpected expenses</label>
+          <label class="block"><input type="radio" name="q1" value="c"> A type of credit card</label>
+        </div>
+      </fieldset>
+
+      <fieldset class="space-y-2" aria-labelledby="q2-label">
+        <legend id="q2-label" class="font-semibold">2. A good budgeting rule is:</legend>
+        <div class="space-y-1">
+          <label class="block"><input type="radio" name="q2" value="a"> Spend before you plan</label>
+          <label class="block"><input type="radio" name="q2" value="b"> Track income and expenses</label>
+          <label class="block"><input type="radio" name="q2" value="c"> Avoid tracking small purchases</label>
+        </div>
+      </fieldset>
+
+      <fieldset class="space-y-2" aria-labelledby="q3-label">
+        <legend id="q3-label" class="font-semibold">3. High interest debt is harmful because:</legend>
+        <div class="space-y-1">
+          <label class="block"><input type="radio" name="q3" value="a"> It reduces your available income due to interest payments</label>
+          <label class="block"><input type="radio" name="q3" value="b"> It increases your credit score</label>
+          <label class="block"><input type="radio" name="q3" value="c"> It makes saving easier</label>
+        </div>
+      </fieldset>
+
+      <fieldset class="space-y-2" aria-labelledby="q4-label">
+        <legend id="q4-label" class="font-semibold">4. What should you do before taking a loan?</legend>
+        <div class="space-y-1">
+          <label class="block"><input type="radio" name="q4" value="a"> Check the interest rate and repayment terms</label>
+          <label class="block"><input type="radio" name="q4" value="b"> Assume it's free</label>
+          <label class="block"><input type="radio" name="q4" value="c"> Ignore fees</label>
+        </div>
+      </fieldset>
+
+      <fieldset class="space-y-2" aria-labelledby="q5-label">
+        <legend id="q5-label" class="font-semibold">5. What percentage of income is commonly suggested to save regularly?</legend>
+        <div class="space-y-1">
+          <label class="block"><input type="radio" name="q5" value="a"> 10% (common guideline)</label>
+          <label class="block"><input type="radio" name="q5" value="b"> 0%</label>
+          <label class="block"><input type="radio" name="q5" value="c"> 100%</label>
+        </div>
+      </fieldset>
+
+      <div class="flex items-center space-x-3">
+        <button type="button" id="submitQuiz" class="px-4 py-2 bg-blue-700 text-white rounded-lg focus:outline-none focus:ring-2">Submit</button>
+        <button type="button" id="resetQuiz" class="px-4 py-2 bg-gray-200 dark:bg-gray-700 rounded-lg focus:outline-none focus:ring-2">Reset</button>
+      </div>
+
+    </form>
+
+    <div id="quizResult" class="mt-6 hidden bg-white dark:bg-gray-800 p-6 rounded-2xl shadow" aria-live="polite"></div>
+  </main>
+
+  <footer class="bg-blue-800 text-white text-center py-4">
+    © 2025 Financial Literacy App | Built by Julie | SDG 1: No Poverty
+  </footer>
+
+  <script src="assets/js/quiz.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>
